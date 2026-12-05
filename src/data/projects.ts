@@ -50,10 +50,10 @@ export const projects: Project[] = [
     language: 'Python',
   },
   {
-    name: 'postwoman',
+    name: 'Reqs',
     description:
-      'PostWoman 💅 is a lightweight Postman alternative designed specifically for macOS',
-    url: 'https://github.com/bearstouch/postwoman',
+      'Reqs is a native macOS REST API client built with SwiftUI: collections, environments with {{variables}}, streamed responses, code generation (cURL, Swift, Python), plus an MCP server and CLI for agents. Formerly PostWoman.',
+    url: 'https://github.com/bearstouch/reqs',
     language: 'Swift',
   },
   {
