@@ -94,11 +94,6 @@ export const blogPosts: BlogPost[] = [
     url: 'https://taikai.network/blog/running-a-dapp-on-eos',
   },
   {
-    title: 'Choosing the Right Technology Stack for your SaaS startup',
-    date: 'TAIKAI Blog, 2021',
-    url: 'https://taikai.network/en/blog/right-stack-to-saas-product',
-  },
-  {
     title: 'How to Capture Disruptive Ideas with Open Innovation Challenges or Hackathons',
     date: 'TAIKAI Blog, 2020',
     url: 'https://taikai.network/blog/capture-disruptive-ideas',

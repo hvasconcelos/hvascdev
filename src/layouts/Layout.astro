@@ -3,6 +3,7 @@
 // is deliberately not imported, so its files never reach the bundle.
 import '@fontsource-variable/jetbrains-mono'
 import '../styles/global.css'
+import { oryonAudio } from '../data/oryon'
 
 interface Props {
   title: string
@@ -121,6 +122,7 @@ const profileGraph = [
       'Real-time trading systems',
       'Distributed systems',
       'Apple Silicon and MLX',
+      'Audio DSP and software instruments',
       'Smart contracts and DeFi',
     ],
     knowsLanguage: ['en', 'pt'],
@@ -136,6 +138,15 @@ const profileGraph = [
       'https://x.com/heldervasc',
       'https://taikai.network/heldervasc',
     ],
+  },
+  // Same @id oryonaudio.com gives itself, so the two merge into one entity.
+  {
+    '@type': 'Organization',
+    '@id': `${oryonAudio.url}/#org`,
+    name: oryonAudio.name,
+    url: oryonAudio.url,
+    description: oryonAudio.description,
+    founder: { '@id': personId },
   },
   {
     '@type': 'Book',

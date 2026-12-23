@@ -23,13 +23,6 @@ export const projects: Project[] = [
     language: 'Swift',
   },
   {
-    name: 'SONORA',
-    description:
-      'An analog-style polyphonic synth for Mac, standalone and as a VST3 and AU plugin, with everything on one screen.',
-    url: 'https://oryonaudio.com/sonora/',
-    language: 'C++',
-  },
-  {
     name: 'Luzia',
     description: 'Price and Market Data Crypto API for Developers: Real-time pricing for centralized exchanges (Binance, Coinbase, Kraken, Bybit, OKX), on-chain DEX markets (Solana, Ethereum), and tokenized stocks & real-world assets — all through a single unified API.',
     url: 'https://github.com/luziadev',

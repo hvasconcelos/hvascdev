@@ -7,6 +7,7 @@ import { Content as Bio } from '../data/bio.md'
 import { educationData } from '../data/education'
 import { experienceData } from '../data/experience'
 import { musicProjects } from '../data/music'
+import { instruments, oryonAudio } from '../data/oryon'
 import { projects } from '../data/projects'
 import { socialLinks, sourceRepo } from '../data/social'
 import { talks } from '../data/talks'
@@ -21,7 +22,7 @@ const writing = await writingEntries()
 
 <Layout
   title="Hélder Vasconcelos - Personal Website"
-  description="Software Engineer, CTO and Co-Founder at LayerX / TAIKAI based in Porto. Agentic workflows, LLM inference and High performance systems."
+  description="Software Engineer in Porto. CTO and Co-Founder at LayerX / TAIKAI, founder of Oryon Audio. Agentic workflows, LLM inference and high performance systems."
 >
   <main class="mx-auto min-h-screen max-w-2xl px-6 py-24">
     {/* Header/Name */}
@@ -68,6 +69,53 @@ const writing = await writingEntries()
       >
         <Bio />
       </div>
+    </CollapsibleSection>
+
+    {/* Oryon Audio Section */}
+    <CollapsibleSection id="oryon-audio" title="Oryon Audio">
+      <p class="mb-6 text-sm leading-relaxed text-gray-600">
+        <a
+          href={oryonAudio.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent border-b border-gray-300 transition-colors hover:border-accent hover:opacity-70"
+          >{oryonAudio.name}</a
+        >. {oryonAudio.description}
+      </p>
+      <ul class="space-y-6">
+        {
+          instruments.map((instrument) => {
+            {/* Only an instrument with its own page becomes a link. */}
+            const Wrapper = instrument.url ? 'a' : 'div'
+            return (
+              <li>
+                <Wrapper
+                  href={instrument.url}
+                  target={instrument.url ? '_blank' : undefined}
+                  rel={instrument.url ? 'noopener noreferrer' : undefined}
+                  class={instrument.url ? 'group block' : 'block'}
+                >
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h3
+                      class:list={[
+                        'font-medium text-gray-900',
+                        instrument.url &&
+                          'transition-colors group-hover:text-gray-600',
+                      ]}
+                    >
+                      {instrument.name}
+                    </h3>
+                    <span class="font-mono text-xs text-gray-500">[{instrument.status}]</span>
+                  </div>
+                  <p class="mt-1 text-sm leading-relaxed text-gray-600">
+                    {instrument.description}
+                  </p>
+                </Wrapper>
+              </li>
+            )
+          })
+        }
+      </ul>
     </CollapsibleSection>
 
     {/* Side Projects Section */}

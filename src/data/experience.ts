@@ -15,8 +15,19 @@ export const experienceData: Experience[] = [
     type: 'Full-time',
     period: 'Nov 2018 - Present',
     location: 'Porto, Portugal · Hybrid',
-    description: 'Building TAIKAI, Bepro , BakerFi, ChainCast and other web3 products.',
+    description:
+      'Building AI systems for production, from agentic workflows to LLM inference. Shipped Ardaven, AI Gateway, TAIKAI, Luzia API and BakerFi.',
     technologies: ['TypeScript', 'C++', 'Kubernetes', 'LLM', 'Node.js', "Python", 'MLX']
+  },
+  {
+    company: 'Oryon Audio',
+    role: 'Founder',
+    type: 'Self-employed',
+    period: '2026 - Present',
+    location: 'Porto, Portugal',
+    description:
+      'Designing and building SONORA, DRUMORA and MEMORA, a synth, a groovebox and a sampler for macOS, as standalone apps and plugins.',
+    technologies: ['C++17', 'DSP', 'CoreAudio', 'VST3', 'Audio Unit', 'CLAP', 'MCP'],
   },
   {
     company: 'Euronext',

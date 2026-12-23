@@ -11,6 +11,7 @@ import bioMarkdown from '../data/bio.md?raw'
 import { educationData } from '../data/education'
 import { experienceData } from '../data/experience'
 import { musicProjects } from '../data/music'
+import { instruments, oryonAudio } from '../data/oryon'
 import { projects } from '../data/projects'
 import { socialLinks, sourceRepo } from '../data/social'
 import { talks } from '../data/talks'
@@ -19,7 +20,7 @@ import { articleMarkdown, getArticles, writingEntries } from './articles'
 export const NAME = 'Hélder Vasconcelos'
 
 export const SUMMARY =
-  'CTO and co-founder at LayerX, in Porto. Agentic workflows, LLM inference and high performance systems.'
+  'CTO and co-founder at LayerX and founder of Oryon Audio, in Porto. Agentic workflows, LLM inference and high performance systems.'
 
 /** Joins non-empty blocks with a blank line, so absent fields leave no gap. */
 const blocks = (...parts: (string | false | undefined)[]) =>
@@ -45,6 +46,14 @@ export async function renderSiteMarkdown(origin: string): Promise<string> {
       `### [${project.name}](${project.url})`,
       project.language && `Language: ${project.language}`,
       project.description
+    )
+  )
+
+  const instrumentList = instruments.map((instrument) =>
+    blocks(
+      `### ${instrument.url ? `[${instrument.name}](${instrument.url})` : instrument.name}`,
+      `Status: ${instrument.status}`,
+      instrument.description
     )
   )
 
@@ -79,13 +88,17 @@ export async function renderSiteMarkdown(origin: string): Promise<string> {
       `# ${NAME}`,
       `> ${SUMMARY}`,
       [
-        `- Role: Chief Technology Officer and Co-Founder at [LayerX](https://layerx.xyz)`,
+        `- Role: Chief Technology Officer and Co-Founder at [LayerX](https://layerx.xyz), Founder of [${oryonAudio.name}](${oryonAudio.url})`,
         `- Location: Porto, Portugal`,
         `- Website: ${origin}`,
       ].join('\n'),
 
       '## About',
       bioMarkdown.trim(),
+
+      `## ${oryonAudio.name}`,
+      `[${oryonAudio.name}](${oryonAudio.url}). ${oryonAudio.description}`,
+      ...instrumentList,
 
       '## Side Projects',
       ...projectList,
@@ -165,7 +178,7 @@ export async function renderLlmsTxt(origin: string): Promise<string> {
 
       '## Content',
       [
-        `- [Full profile in Markdown](${origin}/index.md): about, side projects, writing, talks, experience, education and music`,
+        `- [Full profile in Markdown](${origin}/index.md): about, Oryon Audio, side projects, writing, talks, experience, education and music`,
         `- [Everything in one file](${origin}/llms-full.txt): the profile plus every article in full`,
         `- [Homepage](${origin}/): the same content as HTML`,
         `- [Feed](${origin}/rss.xml): RSS for the self-hosted articles`,
